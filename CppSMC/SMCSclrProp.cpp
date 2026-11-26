@@ -1,5 +1,5 @@
 /***************************************************************************
- *  The SMCSclrProp.cpp program reads cell and face arrays from SMC1d text 
+ *  The SMCSclrProp.cpp program reads cell and face arrays from SMC input  
  *  files and does a solid rotation or deformation test.    JGLi16Oct2026  
  ***************************************************************************/
 #include <iostream>
@@ -50,6 +50,8 @@ int main(int argc, char *argv[]) {
 
    // Default output Msgs for PrintVector to be empty. 
    string Msgs{};
+
+   // Use UNO3 advection scheme. Default UNO2 if UNO3 is false.
    bool UNO3 = true;
 
    // Open a message file to store information of this run.
@@ -248,7 +250,7 @@ int main(int argc, char *argv[]) {
    Pro.ADfv = Adfmx;
    Pro.DTFc = DT/MLFc;   // Fractional timestep for levl 1 propagation.
 
-   // Call SMCUVIni to initialize Prx.cv, uc and Pry.vc.
+   // Call SMCUVIni/Dfm to initialize Prx.cv, uc and Pry.vc.
    if( Deform ) SMCUVDfm( Pro );
    else         SMCUVIni( Pro );
    cout << " * Pro.cv[0] initialised as " << Pro.cv[0] << endl;
